@@ -30,10 +30,16 @@ header p{margin:0;max-width:66ch;color:#d9cdc2}
 .sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#d9cdc2}
 .sw input{width:20px;height:20px;accent-color:var(--roe)}
 .note{font-size:13px;color:#b9aa9d}
+.srch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#q{flex:1 1 280px;min-height:48px;padding:0 16px;font:16px Inter,system-ui,sans-serif;border-radius:12px;border:1px solid #5a4a3f;background:#2a211c;color:#fbf6ef}
+#q::placeholder{color:#a8988b}
+#q:focus-visible{outline:2px solid var(--roe);outline-offset:2px}
+.qn{font-size:14px;color:#d9cdc2;white-space:nowrap}
 </style>
 <header><div class="band">
 <h1>Нові сети <span>IKORKA</span></h1>
 <p>Готові набори ікри та риби. Вгорі — хіти продажів і рекомендовані сети. Безкоштовна доставка — на сети від 1500 ₴, на дешевші сети доставку оплачує клієнт.</p>
+<div class="srch"><input id="q" type="search" placeholder="Пошук: назва, ікра, ціна — напр. «чорна», «1449», «пластик»" aria-label="Пошук сетів" autocomplete="off"><span id="qn" class="qn"></span></div>
 <div class="chips" id="f">
 <button class="chip" data-f="all" aria-pressed="true">Усі</button>
 <button class="chip" data-f="top" aria-pressed="false">Хіти і рекомендовані</button>
@@ -92,12 +98,17 @@ function card(s){
  <ul>${paid}${gift}</ul>
  <div class="sum"><span>Разом</span><span>${f(s.price)}</span></div>
  </div></article>`}
-let cur='all';
-function render(){const L=S.filter(s=>cur==='all'||(cur==='glass'&&pack(s)==='скло')||(cur==='plastic'&&pack(s)==='пластик')||(cur==='fish'&&isFish(s))||(cur==='small'&&isSmall(s))||(cur==='top'&&s.rank<99)).sort((a,b)=>a.rank-b.rank||a.price-b.price);
+let cur='all',qv='';
+const norm=x=>String(x).toLowerCase().replace(/[’'ʼ`]/g,'').replace(/ё/g,'е');
+const hay=s=>norm([s.t,s.price,s.price+' ₴',pack(s),s.free?'безкоштовна доставка бд':'доставка за рахунок клієнта платна',...s.paid.concat(s.gift).map(k=>I[k].n+' '+(I[k].p||'')),s.gift.length?'подарунок':'',s.rank<99?(s.kind==='promo'?'рекомендуємо':'хіт продажів'):''].join(' '));
+const match=s=>{const w=norm(qv).split(/\s+/).filter(Boolean);if(!w.length)return true;const h=hay(s);return w.every(x=>h.includes(x))};
+function render(){const L=S.filter(s=>match(s)).filter(s=>cur==='all'||(cur==='glass'&&pack(s)==='скло')||(cur==='plastic'&&pack(s)==='пластик')||(cur==='fish'&&isFish(s))||(cur==='small'&&isSmall(s))||(cur==='top'&&s.rank<99)).sort((a,b)=>a.rank-b.rank||a.price-b.price);
  const top=L.filter(s=>s.rank<99),rest=L.filter(s=>s.rank>=99);
- document.getElementById('g').innerHTML=L.length?(top.length?'<h2 class="sec">Хіти і рекомендовані</h2>'+top.map(card).join(''):'')+(rest.length?'<h2 class="sec">Решта сетів</h2>'+rest.map(card).join(''):''):'<div class="empty">Немає сетів у цьому фільтрі</div>'}
+ document.getElementById('qn').textContent=qv.trim()?('Знайдено: '+L.length):'';
+ document.getElementById('g').innerHTML=L.length?(top.length?'<h2 class="sec">Хіти і рекомендовані</h2>'+top.map(card).join(''):'')+(rest.length?'<h2 class="sec">Решта сетів</h2>'+rest.map(card).join(''):''):'<div class="empty">Нічого не знайдено. Спробуйте інше слово або ціну.</div>'}
 document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
 document.getElementById('f').addEventListener('click',render);
+const q=document.getElementById('q');q.addEventListener('input',()=>{qv=q.value;render()});
 render();
 }
 </script>
