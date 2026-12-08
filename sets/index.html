@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сети IKORKA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shop window for managers — warm, appetising, clear prices
+   IDEA: a deli counter price card for each set, like a label on a gift box
+   PICTURE: the sets grid itself, each card a box with roe-coloured lid
+   COLOUR/TYPE: roe orange #e8562a lead, caviar black, cream paper; Rubik + Inter
+   LAYOUT: header with filters, then responsive grid of set cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#14100e);--card:light-dark(#fff,#1f1916);--ink:light-dark(#1b1512,#f3ebe3);--mute:light-dark(#7a6b60,#ab9c90);--roe:#e8562a;--roe2:light-dark(#fde3d8,#4a2316);--line:light-dark(#eadfd3,#33281f);--ok:light-dark(#1f7a4a,#5fd39a);--black:light-dark(#1b1512,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--black);color:#fbf6ef}
+header .band{display:grid;gap:18px}
+header h1{font-size:clamp(30px,5vw,50px)}
+header h1 span{color:var(--roe)}
+header p{margin:0;max-width:66ch;color:#d9cdc2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #5a4a3f;background:transparent;color:#fbf6ef}
+.chip[aria-pressed=true]{background:var(--roe);border-color:var(--roe);color:#fff}
+.chip:focus-visible,.sw:focus-within{outline:2px solid var(--roe);outline-offset:2px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#d9cdc2}
+.sw input{width:20px;height:20px;accent-color:var(--roe)}
+.note{font-size:13px;color:#b9aa9d}
+</style>
+<header><div class="band">
+<h1>Нові сети <span>Вомонд · Капсулар</span></h1>
+<p>Готові набори ікри та риби. Вгорі — хіти продажів і рекомендовані сети. Безкоштовна доставка — на сети від 1500 ₴, на дешевші сети доставку оплачує клієнт.</p>
+<div class="chips" id="f">
+<button class="chip" data-f="all" aria-pressed="true">Усі</button>
+<button class="chip" data-f="top" aria-pressed="false">Хіти і рекомендовані</button>
+<button class="chip" data-f="glass" aria-pressed="false">Скло</button>
+<button class="chip" data-f="plastic" aria-pressed="false">Пластик</button>
+<button class="chip" data-f="fish" aria-pressed="false">З рибою</button>
+<button class="chip" data-f="small" aria-pressed="false">Малі баночки</button>
+</div>
+<div class="note">Ціни позицій — для чеку; подарунки — 0 ₴.</div>
+</div></header>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lid{background:var(--roe);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lid h2{font-size:34px;white-space:nowrap}
+.lid h2 small{font-size:16px;font-weight:500}
+.lid .t{font-size:14px;opacity:.95;text-align:right}
+.rk{display:flex;justify-content:space-between;gap:8px;padding:8px 18px;font-size:14px;font-weight:600;background:var(--black);color:#fbf6ef}.rk.promo{background:#1f5f46}
+.rk span:last-child{font-weight:400;opacity:.85;white-space:nowrap}
+.sec{grid-column:1/-1;font-family:Rubik,system-ui,sans-serif;font-size:24px;margin:10px 0 0}
+.body{padding:14px 18px 18px;display:grid;gap:10px;flex:1;align-content:start}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--roe2);color:var(--ink)}
+.tag.sv{background:light-dark(#e3f4ea,#16281e);color:var(--ok);font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+li .p{white-space:nowrap;font-variant-numeric:tabular-nums}
+li .s{font-size:13px;color:var(--mute)}
+li.g{color:var(--roe)}
+.sum{display:flex;justify-content:space-between;font-weight:600}
+.old{font-size:13px;color:var(--mute)}
+.mrg{display:flex;justify-content:space-between;font-size:14px;padding:8px 10px;border-radius:10px;background:light-dark(#eef7f1,#16281e);color:var(--ok)}
+body:not(.showm) .mrg{display:none}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+</style>
+<main class="band"><div class="grid" id="g"></div></main>
+<script>
+{
+const D={"items": {"GP": {"n": "Горбуша Преміум 500 г", "s": "Капсулар", "r": 579, "p": "скло"}, "GPp": {"n": "Горбуша Преміум 500 г", "s": "Капсулар", "r": 549, "p": "пластик"}, "CHP": {"n": "Чорна осетрова Преміум 500 г", "s": "Капсулар", "r": 629, "p": "скло"}, "CHPp": {"n": "Чорна осетрова Преміум 500 г", "s": "Капсулар", "r": 609, "p": "пластик"}, "KtP": {"n": "Кета Преміум 500 г", "s": "Капсулар", "r": 609, "p": "скло"}, "FV": {"n": "Форель 500 г", "s": "Вомонд", "r": 599, "p": "скло"}, "Kt": {"n": "Кета 500 г", "s": "Вомонд", "r": 549, "p": "скло"}, "Ktp": {"n": "Кета 500 г", "s": "Вомонд", "r": 509, "p": "пластик"}, "KtM": {"n": "Кета 230 г", "s": "Вомонд", "r": 189, "p": "скло"}, "L": {"n": "Лосось 500 г", "s": "Вомонд", "r": 519, "p": "скло"}, "Lp": {"n": "Лосось 500 г", "s": "Вомонд", "r": 469, "p": "пластик"}, "LM": {"n": "Лосось 230 г", "s": "Вомонд", "r": 189, "p": "скло"}, "Sh": {"n": "Щука 500 г", "s": "Вомонд", "r": 439, "p": "скло"}, "ShM": {"n": "Щука 230 г", "s": "Вомонд", "r": 189, "p": "скло"}, "V": {"n": "Веслоніс 500 г", "s": "Вомонд", "r": 569, "p": "скло"}, "VM": {"n": "Веслоніс 230 г", "s": "Вомонд", "r": 189, "p": "скло"}, "Kj": {"n": "Кижуч 500 г", "s": "Вомонд", "r": 519, "p": "скло"}, "Kjp": {"n": "Кижуч 500 г", "s": "Вомонд", "r": 469, "p": "пластик"}, "KjM": {"n": "Кижуч 230 г", "s": "Вомонд", "r": 189, "p": "скло"}, "FL5": {"n": "Філе лосося 500 г", "s": "Мірасоль", "r": 499, "p": ""}, "FL3": {"n": "Філе лосося 300 г", "s": "Мірасоль", "r": 369, "p": ""}, "FT5": {"n": "Філе тунця 500 г", "s": "Мірасоль", "r": 539, "p": ""}, "KS": {"n": "Крем-сир Баланс", "s": "Людмила", "r": 125, "p": ""}, "KSz": {"n": "Крем-сир із зеленню", "s": "Людмила", "r": 125, "p": ""}, "KB": {"n": "Рибна ковбаса 250 г", "s": "Тритон", "r": 209, "p": ""}, "RL": {"n": "Рибний рулет 250 г", "s": "Тритон", "r": 499, "p": ""}}, "sets": [{"t": "Рулет + ковбаса + лосось", "free": true, "paid": ["RL", "KB", "L", "L"], "gift": ["Kj"], "retail": 2265, "price": 2049, "rank": 99, "kind": ""}, {"t": "Асорті 6 малих + ковбаса", "free": false, "paid": ["LM", "LM", "KtM", "ShM", "KjM", "KtM", "KB"], "gift": ["KSz"], "retail": 1468, "price": 1249, "rank": 99, "kind": ""}, {"t": "Набір делікатесів", "free": true, "paid": ["FV", "CHP", "FL3", "RL"], "gift": ["KS", "GP"], "retail": 2800, "price": 2249, "rank": 99, "kind": ""}, {"t": "6 малих + філе лосося 300", "free": false, "paid": ["LM", "KtM", "ShM", "LM", "KjM", "KtM", "FL3"], "gift": ["KB"], "retail": 1712, "price": 1399, "rank": 99, "kind": ""}, {"t": "Риба + ікра", "free": true, "paid": ["FL5", "FT5", "GP", "FV"], "gift": ["KB"], "retail": 2425, "price": 2049, "rank": 99, "kind": ""}, {"t": "Риба + ікра + 2 ковбаси", "free": true, "paid": ["FL5", "FT5", "GP", "FV"], "gift": ["KB", "KB"], "retail": 2634, "price": 2249, "rank": 99, "kind": ""}, {"t": "Трійка преміум", "free": false, "paid": ["GP", "FV", "CHP"], "gift": ["Kj"], "retail": 2326, "price": 1299, "rank": 99, "kind": ""}, {"t": "Кижуч, горбуша і філе 300", "free": false, "paid": ["Kj", "FL3", "KS", "GP"], "gift": ["FV"], "retail": 2191, "price": 1399, "rank": 99, "kind": ""}, {"t": "Кижуч, горбуша і філе 500", "free": true, "paid": ["Kj", "FL5", "KS", "GP"], "gift": ["FV"], "retail": 2321, "price": 1879, "rank": 99, "kind": ""}, {"t": "Риба + 5 малих 300", "free": false, "paid": ["LM", "KjM", "ShM", "LM", "KtM", "FL3"], "gift": [], "retail": 1314, "price": 1079, "rank": 99, "kind": ""}, {"t": "Риба + 5 малих 500", "free": false, "paid": ["LM", "KjM", "ShM", "LM", "KtM", "FL5"], "gift": [], "retail": 1444, "price": 1249, "rank": 99, "kind": ""}, {"t": "Класика преміум", "free": false, "paid": ["GP", "FV", "CHP"], "gift": ["KtM", "LM"], "retail": 2185, "price": 1279, "rank": 1, "kind": "hit"}, {"t": "Пластик трійка + кижуч", "free": false, "paid": ["GPp", "Lp", "Ktp"], "gift": ["Kjp"], "retail": 1996, "price": 999, "rank": 99, "kind": ""}, {"t": "8 малих баночок", "free": false, "paid": ["KtM", "LM", "KjM", "LM", "ShM", "KtM", "LM", "KjM"], "gift": [], "retail": 1512, "price": 1249, "rank": 7, "kind": "hit"}, {"t": "Дві горбуші + форель", "free": false, "paid": ["GP", "GP", "FV"], "gift": ["LM", "LM"], "retail": 2135, "price": 1279, "rank": 99, "kind": ""}, {"t": "Лосось, кета, форель", "free": false, "paid": ["L", "Kt", "FV"], "gift": ["GP"], "retail": 2246, "price": 1299, "rank": 99, "kind": ""}, {"t": "Кета, осетр, горбуша", "free": false, "paid": ["KtP", "CHP", "GP"], "gift": ["FV"], "retail": 2416, "price": 1349, "rank": 99, "kind": ""}, {"t": "Пластик 4 + 2 чорні", "free": true, "paid": ["Kjp", "Kjp", "GPp", "GPp"], "gift": ["CHPp", "CHPp"], "retail": 3254, "price": 1949, "rank": 99, "kind": ""}, {"t": "Горбуша і лосось ×2", "free": true, "paid": ["GP", "GP", "L", "L"], "gift": ["CHP", "CHP"], "retail": 3454, "price": 2279, "rank": 5, "kind": "promo"}, {"t": "Трійка + 2 подарунки", "free": true, "paid": ["GP", "FV", "CHP"], "gift": ["Kj", "L"], "retail": 2845, "price": 1949, "rank": 99, "kind": ""}, {"t": "П’ять банок + 2 подарунки", "free": true, "paid": ["GP", "CHP", "Kt", "FV", "GP"], "gift": ["L", "Kt"], "retail": 4003, "price": 2579, "rank": 99, "kind": ""}, {"t": "Кета і чорна Преміум", "free": false, "paid": ["KtP", "CHP"], "gift": ["GP"], "retail": 1817, "price": 1049, "rank": 99, "kind": ""}, {"t": "Класика преміум КС", "free": false, "paid": ["GP", "FV", "CHP"], "gift": ["Sh", "KSz"], "retail": 2371, "price": 1449, "rank": 2, "kind": "hit"}, {"t": "Класика преміум + форель", "free": false, "paid": ["GP", "FV", "CHP"], "gift": ["FV", "KSz"], "retail": 2531, "price": 1449, "rank": 4, "kind": "hit"}, {"t": "Класика преміум + лосось", "free": true, "paid": ["GP", "FV", "CHP", "L"], "gift": ["KtM", "LM"], "retail": 2704, "price": 1949, "rank": 3, "kind": "promo"}, {"t": "Класика преміум + філе лосося", "free": true, "paid": ["GP", "FV", "CHP", "FL5"], "gift": ["KtM", "LM"], "retail": 2684, "price": 2049, "rank": 6, "kind": "promo"}, {"t": "Скло 1440: горбуша і форель ×2", "free": true, "paid": ["GP", "GP", "FV", "FV"], "gift": ["CHP", "CHP"], "retail": 3614, "price": 2279, "rank": 8, "kind": ""}]};
+const I=D.items,S=D.sets;
+const f=n=>Math.round(n).toLocaleString('uk-UA')+' ₴';
+const pack=s=>{const p=s.paid.concat(s.gift).map(k=>I[k].p).filter(Boolean);return p.every(x=>x==='пластик')?'пластик':'скло'};
+const isFish=s=>s.paid.concat(s.gift).some(k=>/^F[LT]/.test(k));
+const isSmall=s=>s.paid.filter(k=>k.endsWith('M')).length>=4;
+function alloc(s){const tot=s.paid.reduce((a,k)=>a+I[k].r,0);let left=s.price;return s.paid.map((k,i)=>{const v=i===s.paid.length-1?left:Math.round(s.price*I[k].r/tot);left-=v;return v})}
+function group(keys,vals){const m=new Map();keys.forEach((k,i)=>{const g=m.get(k)||{k,q:0,v:0};g.q++;g.v+=vals?vals[i]:0;m.set(k,g)});return [...m.values()]}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function card(s){
+ const a=alloc(s),pk=pack(s);
+ const paid=group(s.paid,a).map(g=>`<li><span>${esc(I[g.k].n)}${g.q>1?' ×'+g.q:''}<br><span class="s">${esc(I[g.k].s)}${I[g.k].p?' · '+I[g.k].p:''}</span></span><span class="p">${f(g.v)}</span></li>`).join('');
+ const gift=group(s.gift).map(g=>`<li class="g"><span>🎁 ${esc(I[g.k].n)}${g.q>1?' ×'+g.q:''}<br><span class="s">${esc(I[g.k].s)}</span></span><span class="p">0 ₴</span></li>`).join('');
+ const save=s.retail-s.price;
+ const rk=s.rank<99?`<div class="rk ${s.kind}"><span>${s.kind==='promo'?'Рекомендуємо':'Хіт продажів'}</span></div>`:'';
+ return `<article class="card">${rk}<div class="lid"><h2>${s.price} <small>₴</small></h2><div class="t">${esc(s.t)}</div></div><div class="body">
+ <div class="tags"><span class="tag">${pk}</span><span class="tag">${s.free?'безкоштовна доставка':'доставка за рахунок клієнта'}</span>${save>0?`<span class="tag sv">економія ${f(save)}</span>`:''}</div>
+ <ul>${paid}${gift}</ul>
+ <div class="sum"><span>Разом</span><span>${f(s.price)}</span></div>
+ </div></article>`}
+let cur='all';
+function render(){const L=S.filter(s=>cur==='all'||(cur==='glass'&&pack(s)==='скло')||(cur==='plastic'&&pack(s)==='пластик')||(cur==='fish'&&isFish(s))||(cur==='small'&&isSmall(s))||(cur==='top'&&s.rank<99)).sort((a,b)=>a.rank-b.rank||a.price-b.price);
+ const top=L.filter(s=>s.rank<99),rest=L.filter(s=>s.rank>=99);
+ document.getElementById('g').innerHTML=L.length?(top.length?'<h2 class="sec">Хіти і рекомендовані</h2>'+top.map(card).join(''):'')+(rest.length?'<h2 class="sec">Решта сетів</h2>'+rest.map(card).join(''):''):'<div class="empty">Немає сетів у цьому фільтрі</div>'}
+document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
+document.getElementById('f').addEventListener('click',render);
+render();
+}
+</script>
+</body></html>
