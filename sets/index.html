@@ -44,6 +44,7 @@ header p{margin:0;max-width:66ch;color:#d9cdc2}
 <button class="chip" data-f="all" aria-pressed="true">Усі</button>
 <button class="chip" data-f="top" aria-pressed="false">Хіти і рекомендовані</button>
 <button class="chip" data-f="andr" aria-pressed="false">Плюшки від Андрюшки</button>
+<button class="chip" data-f="free" aria-pressed="false">Безкоштовна доставка</button>
 <button class="chip" data-f="glass" aria-pressed="false">Скло</button>
 <button class="chip" data-f="plastic" aria-pressed="false">Пластик</button>
 <button class="chip" data-f="fish" aria-pressed="false">З рибою</button>
@@ -65,6 +66,9 @@ header p{margin:0;max-width:66ch;color:#d9cdc2}
 .body{padding:14px 18px 18px;display:grid;gap:10px;flex:1;align-content:start}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--roe2);color:var(--ink)}
+.fd{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px 3px 8px;border-radius:12px;background:#1f9d55;color:#fff;letter-spacing:.1px}
+.fd .ic{width:16px;height:16px;flex:none}
+.lid .fdl{position:absolute}
 .tag.sv{background:light-dark(#e3f4ea,#16281e);color:var(--ok);font-weight:600}
 ul{list-style:none;margin:0;padding:0}
 li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -96,7 +100,7 @@ function card(s){
  const save=s.retail-s.price;
  const rk=s.kind==='andr'?`<div class="rk andr"><span>Плюшки від Андрюшки</span></div>`:s.rank<99?`<div class="rk ${s.kind}"><span>${s.kind==='promo'?'Рекомендуємо':'Хіт продажів'}</span></div>`:'';
  return `<article class="card">${rk}<div class="lid"><h2>${s.price} <small>₴</small></h2><div class="t">${esc(s.t)}</div></div><div class="body">
- <div class="tags"><span class="tag">${pk}</span><span class="tag">${s.free?'безкоштовна доставка':'доставка за рахунок клієнта'}</span>${save>0?`<span class="tag sv">економія ${f(save)}</span>`:''}</div>
+ <div class="tags">${s.free?`<span class="fd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h11v9H3zM14 9h4l3 3v3h-7zM7 18.5a1.8 1.8 0 1 0 0-.01zM17 18.5a1.8 1.8 0 1 0 0-.01z"/></svg>Безкоштовна доставка</span>`:''}<span class="tag">${pk}</span>${s.free?'':'<span class="tag">доставка за рахунок клієнта</span>'}${save>0?`<span class="tag sv">економія ${f(save)}</span>`:''}</div>
  <ul>${paid}${gift}</ul>
  ${s.swap?`<div class="swap">↺ ${esc(s.swap)}</div>`:''}
  <div class="sum"><span>Разом</span><span>${f(s.price)}</span></div>
@@ -105,10 +109,10 @@ let cur='all',qv='';
 const norm=x=>String(x).toLowerCase().replace(/[’'ʼ`]/g,'').replace(/ё/g,'е');
 const hay=s=>norm([s.t,s.price,s.price+' ₴',pack(s),s.free?'безкоштовна доставка бд':'доставка за рахунок клієнта платна',...s.paid.concat(s.gift).map(k=>I[k].n+' '+(I[k].p||'')),s.gift.length?'подарунок':'',s.rank<99?(s.kind==='promo'?'рекомендуємо':'хіт продажів'):'',s.kind==='andr'?'плюшки від андрюшки '+(s.swap||''):''].join(' '));
 const match=s=>{const w=norm(qv).split(/\s+/).filter(Boolean);if(!w.length)return true;const h=hay(s);return w.every(x=>h.includes(x))};
-function render(){const L=S.filter(s=>match(s)).filter(s=>cur==='all'||(cur==='glass'&&pack(s)==='скло')||(cur==='plastic'&&pack(s)==='пластик')||(cur==='fish'&&isFish(s))||(cur==='small'&&isSmall(s))||(cur==='top'&&s.rank<99)||(cur==='andr'&&s.kind==='andr')).sort((a,b)=>a.rank-b.rank||a.price-b.price);
- const top=L.filter(s=>s.rank<99),andr=L.filter(s=>s.kind==='andr').sort((a,b)=>a.ord-b.ord),rest=L.filter(s=>s.rank>=99&&s.kind!=='andr');
+function render(){const L=S.filter(s=>match(s)).filter(s=>cur==='all'||(cur==='glass'&&pack(s)==='скло')||(cur==='plastic'&&pack(s)==='пластик')||(cur==='fish'&&isFish(s))||(cur==='small'&&isSmall(s))||(cur==='top'&&s.rank<99)||(cur==='andr'&&s.kind==='andr')||(cur==='free'&&s.free)).sort((a,b)=>a.rank-b.rank||a.price-b.price);
+ const top=L.filter(s=>s.rank<99),andr=L.filter(s=>s.kind==='andr').sort((a,b)=>a.ord-b.ord),freeL=L.filter(s=>s.rank>=99&&s.kind!=='andr'&&s.free),rest=L.filter(s=>s.rank>=99&&s.kind!=='andr'&&!s.free);
  document.getElementById('qn').textContent=qv.trim()?('Знайдено: '+L.length):'';
- document.getElementById('g').innerHTML=L.length?(top.length?'<h2 class="sec">Хіти і рекомендовані</h2>'+top.map(card).join(''):'')+(andr.length?'<h2 class="sec">Плюшки від Андрюшки</h2>'+andr.map(card).join(''):'')+(rest.length?'<h2 class="sec">Решта сетів</h2>'+rest.map(card).join(''):''):'<div class="empty">Нічого не знайдено. Спробуйте інше слово або ціну.</div>'}
+ document.getElementById('g').innerHTML=L.length?(top.length?'<h2 class="sec">Хіти і рекомендовані</h2>'+top.map(card).join(''):'')+(andr.length?'<h2 class="sec">Плюшки від Андрюшки</h2>'+andr.map(card).join(''):'')+(freeL.length?'<h2 class="sec">Безкоштовна доставка</h2>'+freeL.map(card).join(''):'')+(rest.length?'<h2 class="sec">Доставка за рахунок клієнта</h2>'+rest.map(card).join(''):''):'<div class="empty">Нічого не знайдено. Спробуйте інше слово або ціну.</div>'}
 document.getElementById('f').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b))});
 document.getElementById('f').addEventListener('click',render);
 const q=document.getElementById('q');q.addEventListener('input',()=>{qv=q.value;render()});
